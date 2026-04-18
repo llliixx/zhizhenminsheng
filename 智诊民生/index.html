@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智诊民生·12345接诉即办服务平台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="emblem" aria-hidden="true">政</div>
+          <div>
+            <p class="brand-cn" data-i18n="siteName">
+              智诊民生·12345接诉即办服务平台
+            </p>
+            <p class="brand-sub" data-i18n="siteSub">
+              民生诉求智能预测与未诉先办平台
+            </p>
+          </div>
+        </div>
+        <div class="tools">
+          <button class="lang-btn active" data-lang="zh-Hans">简体</button>
+          <button class="lang-btn" data-lang="zh-Hant">繁體</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <a href="#" class="tool-link" data-i18n="email">邮箱</a>
+          <button id="gotoLogin" class="login-cta" data-i18n="login">
+            登录
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="gov-nav">
+      <div class="container">
+        <ul>
+          <li><a href="#" data-i18n="navHome">首页</a></li>
+          <li><a href="#" data-i18n="navCockpit">预测驾驶舱</a></li>
+          <li><a href="#" data-i18n="navRepeat">重复诉求</a></li>
+          <li><a href="#" data-i18n="navRisk">风险预警</a></li>
+          <li><a href="#" data-i18n="navIntervention">干预追踪</a></li>
+          <li><a href="#" data-i18n="navPolicy">政策法规</a></li>
+          <li><a href="#" data-i18n="navService">政务服务</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <section id="homePage" class="page active">
+        <div class="hero">
+          <div class="container">
+            <h1 data-i18n="heroTitle">
+              让城市治理从“接诉即办”升级到“未诉先办”
+            </h1>
+            <p data-i18n="heroDesc">
+              基于12345历史诉求、时空分布和外部因子，提前识别高发问题、重复问题和升级风险，辅助部门主动治理。
+            </p>
+          </div>
+        </div>
+        <div class="container hero-gallery">
+          <article class="hero-main-img">
+            <img
+              src="https://www.gov.cn/images/2024_logo_red.png"
+              alt="中国政府网视觉元素"
+              onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')"
+            />
+            <p data-i18n="imgSourceGov">图片来源：中国政府网公开页面元素</p>
+          </article>
+          <article class="hero-side-news">
+            <h3 data-i18n="imageNews">图文播报</h3>
+            <div class="image-news-list" id="imageNewsList"></div>
+          </article>
+        </div>
+
+        <div class="container home-grid">
+          <section class="panel">
+            <h2 data-i18n="importantDocs">接诉即办要文要事</h2>
+            <ul class="news-list" id="docsList"></ul>
+          </section>
+
+          <section class="panel">
+            <h2 data-i18n="latestPolicy">最新政策</h2>
+            <ul class="news-list" id="policyList"></ul>
+          </section>
+
+          <section class="panel">
+            <h2 data-i18n="policyInterpretation">政策解读</h2>
+            <ul class="news-list" id="interpretationList"></ul>
+          </section>
+
+          <section class="panel">
+            <h2 data-i18n="publicMessage">民众留言处</h2>
+            <div class="message-blocks">
+              <article>
+                <h3 data-i18n="messageBlock1Title">环境与市容</h3>
+                <p data-i18n="messageBlock1Desc">
+                  聚焦垃圾清运、噪声扰民、占道经营等高频民生问题。
+                </p>
+              </article>
+              <article>
+                <h3 data-i18n="messageBlock2Title">住房与物业</h3>
+                <p data-i18n="messageBlock2Desc">
+                  受理供暖故障、电梯维保、公共设施损坏等诉求。
+                </p>
+              </article>
+              <article>
+                <h3 data-i18n="messageBlock3Title">交通与出行</h3>
+                <p data-i18n="messageBlock3Desc">
+                  提交拥堵治理、停车管理、道路安全等建议与投诉。
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2 data-i18n="govBroadcast">政务联播</h2>
+            <ul class="news-list" id="broadcastList"></ul>
+          </section>
+
+          <section class="panel">
+            <h2 data-i18n="latestForecast">最新预测</h2>
+            <div class="forecast-cards" id="forecastCards"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="loginPage" class="page">
+        <div class="container login-wrap">
+          <div class="login-card">
+            <h2 data-i18n="loginTitle">平台登录</h2>
+            <p data-i18n="loginHint">请输入单位与工号进入业务系统</p>
+            <form id="loginForm">
+              <label for="orgInput" data-i18n="unit">登录单位</label>
+              <input id="orgInput" name="org" required />
+              <label for="idInput" data-i18n="staffId">工号</label>
+              <input id="idInput" name="id" required />
+              <label for="roleInput" data-i18n="userRole">用户角色</label>
+              <select id="roleInput" name="role">
+                <option value="manager" data-i18n="roleManager">管理者</option>
+                <option value="worker" data-i18n="roleWorker">工作者</option>
+              </select>
+              <button type="submit" data-i18n="enterSystem">进入系统</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboardPage" class="page">
+        <div class="container">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="cockpit" data-i18n="tabCockpit">
+              预测驾驶舱
+            </button>
+            <button class="tab-btn" data-tab="repeat" data-i18n="tabRepeat">
+              重复诉求分析
+            </button>
+            <button class="tab-btn" data-tab="risk" data-i18n="tabRisk">
+              风险预警工单
+            </button>
+            <button class="tab-btn" data-tab="intervention" data-i18n="tabIntervention">
+              干预效果追踪
+            </button>
+            <span class="role-chip" id="currentRoleChip">管理者视图</span>
+            <button id="logoutBtn" class="logout-btn" data-i18n="logout">退出</button>
+          </div>
+
+          <article id="cockpit" class="tab-panel active">
+            <div class="kpi-grid" id="kpiGrid">
+              <div class="kpi"><p data-i18n="kpiToday">今日诉求量</p><strong>--</strong></div>
+            </div>
+            <div class="chart-layout">
+              <section class="panel">
+                <h3 data-i18n="chartTrend">未来7天诉求量趋势</h3>
+                <div class="line-chart" id="lineChart"></div>
+              </section>
+              <section class="panel">
+                <h3 data-i18n="chartType">诉求类型分布</h3>
+                <div class="pie-wrap">
+                  <div class="pie"></div>
+                  <ul class="legend">
+                    <li><span class="dot heating"></span><span data-i18n="typeHeating">供暖</span> 28%</li>
+                    <li><span class="dot traffic"></span><span data-i18n="typeTraffic">交通</span> 22%</li>
+                    <li><span class="dot environment"></span><span data-i18n="typeEnv">环境</span> 19%</li>
+                    <li><span class="dot property"></span><span data-i18n="typeProperty">物业</span> 17%</li>
+                    <li><span class="dot other"></span><span data-i18n="typeOther">其他</span> 14%</li>
+                  </ul>
+                </div>
+              </section>
+            </div>
+            <div class="chart-layout">
+              <section class="panel">
+                <h3 data-i18n="chartHeatmap">热点区域热力图（网格模拟）</h3>
+                <div class="heatmap-grid" id="heatmapGrid"></div>
+              </section>
+              <section class="panel">
+                <h3 data-i18n="latestAlerts">最新预警</h3>
+                <ul class="alert-list" id="alertList"></ul>
+              </section>
+            </div>
+            <section class="panel worker-only">
+              <h3 data-i18n="workerTodoTitle">工作者处置任务</h3>
+              <ul class="task-list" id="workerTaskList"></ul>
+            </section>
+          </article>
+
+          <article id="repeat" class="tab-panel">
+            <section class="panel">
+              <h3 data-i18n="repeatClusterTitle">重复诉求聚类列表</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colIssue">问题</th>
+                    <th data-i18n="colCount">重复次数</th>
+                    <th data-i18n="colRange">时空范围</th>
+                    <th data-i18n="colCause">根因建议</th>
+                    <th data-i18n="colAction">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="repeatTableBody"></tbody>
+              </table>
+            </section>
+            <section class="panel manager-only">
+              <h3 data-i18n="managerRootCause">管理者根因治理建议</h3>
+              <div id="managerRootCauseCards" class="forecast-cards"></div>
+            </section>
+          </article>
+
+          <article id="risk" class="tab-panel">
+            <section class="panel">
+              <h3 data-i18n="riskListTitle">风险预警工单列表</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colLevel">等级</th>
+                    <th data-i18n="colTitle">标题</th>
+                    <th data-i18n="colScore">风险分</th>
+                    <th data-i18n="colPeople">涉及人数</th>
+                    <th data-i18n="colLimit">处置时限</th>
+                    <th data-i18n="colAction">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="riskTableBody"></tbody>
+              </table>
+            </section>
+            <section class="panel worker-only">
+              <h3 data-i18n="workerCaseTitle">工作者重点工单详情</h3>
+              <div id="workerCaseDetails" class="forecast-cards"></div>
+            </section>
+          </article>
+
+          <article id="intervention" class="tab-panel">
+            <section class="panel">
+              <h3 data-i18n="interventionFlow">闭环流程：预警 → 干预 → 评估 → 模型迭代</h3>
+              <div class="flow-steps">
+                <div class="flow-step">预警推送</div>
+                <div class="flow-step">现场干预</div>
+                <div class="flow-step">效果评估</div>
+                <div class="flow-step">模型迭代</div>
+              </div>
+            </section>
+            <section class="panel">
+              <h3 data-i18n="interventionTrackTitle">干预效果追踪</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>事项</th>
+                    <th>干预前(7日)</th>
+                    <th>干预后(7日)</th>
+                    <th>变化率</th>
+                    <th>评估结论</th>
+                  </tr>
+                </thead>
+                <tbody id="interventionTableBody"></tbody>
+              </table>
+            </section>
+            <section class="panel manager-only">
+              <h3 data-i18n="modelUpdateTitle">模型迭代记录</h3>
+              <ul class="alert-list" id="modelUpdateList"></ul>
+            </section>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
